@@ -8,6 +8,13 @@ this project adheres to
 
 ## [Unreleased]
 
+- Make the supply-chain scanner's check 1 report a helper that cannot run
+  instead of passing clean, keep `node_modules` out of the Go package graph,
+  give every package a coverage floor or a stated exclusion and check that on
+  every pull request, and make the remote signing protocol read each request and
+  response exactly: trailing data, oversized bodies and non-canonical XDR are
+  refused on both sides. (#779, #780, #781, #782)
+
 - Fail `make ci-local-check` on an unclassified workflow step, gate every
   exported sentinel error on a test that produces it at run time, close the
   supply-chain scanner's decode-to-exec and file-upload exfiltration gaps with a
